@@ -116,11 +116,14 @@ transition:all .2s ease;user-select:none;
 .chip.on{background:#4DB8FF;color:#061224;border-color:#4DB8FF;font-weight:700}
 
 /* FAQ */
-.faq-item .faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
-.faq-item.open .faq-body{grid-template-rows:1fr}
-.faq-item .faq-body>div{overflow:hidden}
-.faq-item.open .faq-icon{transform:rotate(45deg)}
-.faq-icon{transition:transform .3s ease}
+.faq-item{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);border-radius:.9rem;transition:border-color .25s, background .25s, box-shadow .25s}
+.faq-item:hover{border-color:rgba(77,184,255,.35)}
+.faq-item.open{border-color:rgba(77,184,255,.6);background:rgba(77,184,255,.06);box-shadow:0 0 30px -12px #4DB8FF}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-icon{flex-shrink:0;width:2rem;height:2rem;border-radius:999px;display:flex;align-items:center;justify-content:center;
+background:rgba(77,184,255,.1);border:1px solid rgba(77,184,255,.35);color:#4DB8FF;font-size:.8rem;transition:transform .3s ease, background .3s, color .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:#4DB8FF;color:#061224}
+.faq-item.open .faq-q{color:#4DB8FF}
 
 /* Progresso de scroll */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#4DB8FF,#A78BFA);z-index:60}
@@ -431,48 +434,48 @@ transition:all .2s ease;user-select:none;
     </div>
 
     <div class="space-y-3" id="faqList">
-      <div class="faq-item rounded-xl border border-white/10 bg-white/[0.02]">
-        <button class="faq-q w-full flex justify-between items-center gap-4 text-left p-5 font-bold">
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="faq-q w-full flex justify-between items-center gap-4 text-left px-5 md:px-6 py-5 font-bold transition-colors">
           Qual a diferença entre sistema pronto e sob medida?
-          <i class="fa-solid fa-plus faq-icon text-[#4DB8FF]"></i>
+          <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
         </button>
-        <div class="faq-body"><div class="px-5 pb-5 text-gray-400">
+        <div class="faq-body"><div class="px-5 md:px-6 pb-6 text-gray-300 leading-relaxed">
           O sistema pronto já está desenvolvido e pode ser implantado rapidamente, com custo menor. O sob medida é construído do zero para o seu processo, ideal quando nenhuma ferramenta do mercado atende bem.
         </div></div>
       </div>
-      <div class="faq-item rounded-xl border border-white/10 bg-white/[0.02]">
-        <button class="faq-q w-full flex justify-between items-center gap-4 text-left p-5 font-bold">
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="faq-q w-full flex justify-between items-center gap-4 text-left px-5 md:px-6 py-5 font-bold transition-colors">
           Quanto custa um projeto?
-          <i class="fa-solid fa-plus faq-icon text-[#4DB8FF]"></i>
+          <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
         </button>
-        <div class="faq-body"><div class="px-5 pb-5 text-gray-400">
+        <div class="faq-body"><div class="px-5 md:px-6 pb-6 text-gray-300 leading-relaxed">
           Depende do escopo. Após o diagnóstico gratuito, enviamos uma proposta com valor e prazo definidos, sem surpresas.
         </div></div>
       </div>
-      <div class="faq-item rounded-xl border border-white/10 bg-white/[0.02]">
-        <button class="faq-q w-full flex justify-between items-center gap-4 text-left p-5 font-bold">
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="faq-q w-full flex justify-between items-center gap-4 text-left px-5 md:px-6 py-5 font-bold transition-colors">
           Vocês atendem empresas fora de João Pessoa?
-          <i class="fa-solid fa-plus faq-icon text-[#4DB8FF]"></i>
+          <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
         </button>
-        <div class="faq-body"><div class="px-5 pb-5 text-gray-400">
+        <div class="faq-body"><div class="px-5 md:px-6 pb-6 text-gray-300 leading-relaxed">
           Sim. Estamos em João Pessoa - PB e atendemos online empresas de todo o Brasil.
         </div></div>
       </div>
-      <div class="faq-item rounded-xl border border-white/10 bg-white/[0.02]">
-        <button class="faq-q w-full flex justify-between items-center gap-4 text-left p-5 font-bold">
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="faq-q w-full flex justify-between items-center gap-4 text-left px-5 md:px-6 py-5 font-bold transition-colors">
           Tem suporte depois da entrega?
-          <i class="fa-solid fa-plus faq-icon text-[#4DB8FF]"></i>
+          <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
         </button>
-        <div class="faq-body"><div class="px-5 pb-5 text-gray-400">
+        <div class="faq-body"><div class="px-5 md:px-6 pb-6 text-gray-300 leading-relaxed">
           Sim. Acompanhamos a implantação, treinamos a equipe e seguimos disponíveis para suporte e melhorias.
         </div></div>
       </div>
-      <div class="faq-item rounded-xl border border-white/10 bg-white/[0.02]">
-        <button class="faq-q w-full flex justify-between items-center gap-4 text-left p-5 font-bold">
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="faq-q w-full flex justify-between items-center gap-4 text-left px-5 md:px-6 py-5 font-bold transition-colors">
           Dá para integrar com as ferramentas que já uso?
-          <i class="fa-solid fa-plus faq-icon text-[#4DB8FF]"></i>
+          <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
         </button>
-        <div class="faq-body"><div class="px-5 pb-5 text-gray-400">
+        <div class="faq-body"><div class="px-5 md:px-6 pb-6 text-gray-300 leading-relaxed">
           Na maioria dos casos, sim. Avaliamos as ferramentas atuais no diagnóstico e indicamos a melhor forma de integração via API.
         </div></div>
       </div>
@@ -698,11 +701,20 @@ document.getElementById("diagForm").addEventListener("submit", e => {
 });
 
 /* FAQ acordeão */
-document.querySelectorAll(".faq-q").forEach(q => q.addEventListener("click", () => {
-  const item = q.parentElement, wasOpen = item.classList.contains("open");
-  document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
-  if (!wasOpen) item.classList.add("open");
+const faqItems = document.querySelectorAll(".faq-item");
+function setFaq(item, open){
+  item.classList.toggle("open", open);
+  item.querySelector(".faq-q").setAttribute("aria-expanded", open);
+  const body = item.querySelector(".faq-body");
+  body.style.maxHeight = open ? body.scrollHeight + "px" : "0px";
+}
+faqItems.forEach(item => item.querySelector(".faq-q").addEventListener("click", () => {
+  const willOpen = !item.classList.contains("open");
+  faqItems.forEach(i => setFaq(i, false));
+  if (willOpen) setFaq(item, true);
 }));
+setFaq(faqItems[0], true);
+addEventListener("resize", () => document.querySelectorAll(".faq-item.open").forEach(i => setFaq(i, true)));
 
 /* Partículas só no hero */
 if (window.particlesJS && !matchMedia("(prefers-reduced-motion: reduce)").matches){

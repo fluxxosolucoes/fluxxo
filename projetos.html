@@ -6,12 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="./img/logo.svg">
 <title>Projetos - Fluxxo Soluções</title>
+<meta name="description" content="Sistemas, sites e parceiros da Fluxxo Soluções: ControleFlexx, PortFlexx, BorderoFlexx, Fluxxo Contábil e mais.">
  <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P94CZE0YZT"></script>
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 
 <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
@@ -19,8 +20,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-body{
-font-family:'Lato',sans-serif;
+body{ font-family:'Lato',sans-serif; }
+
+/* barra de progresso de rolagem */
+#scrollProgress{
+position:fixed; top:0; left:0; height:3px; width:0;
+background:linear-gradient(90deg,#4DB8FF,#A0E9FF);
+z-index:60; box-shadow:0 0 10px rgba(77,184,255,.7);
 }
 
 .tech-grid{
@@ -32,14 +38,9 @@ background-size: 40px 40px;
 mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
 }
 
-.glow-card{
-position:relative;
-transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-}
-
-.glow-card:hover{
-box-shadow: 0 0 30px rgba(77,184,255,0.25);
-border-color: rgba(77,184,255,0.6);
+/* brilho que segue o mouse no hero */
+.hero-spot{
+background: radial-gradient(500px circle at var(--hx,50%) var(--hy,0%), rgba(77,184,255,0.12), transparent 60%);
 }
 
 .gradient-text{
@@ -49,47 +50,70 @@ background-clip: text;
 color: transparent;
 }
 
-.tilt-card{
---mx: 50%;
---my: 50%;
-overflow: hidden;
-will-change: transform;
+.glow-card{
+position:relative;
+transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .35s ease;
+}
+.glow-card:hover{
+box-shadow: 0 0 30px rgba(77,184,255,0.25);
+border-color: rgba(77,184,255,0.6);
 }
 
+.tilt-card{ --mx:50%; --my:50%; overflow:hidden; will-change:transform; }
 .tilt-card::before{
-content:"";
-position:absolute;
-inset:0;
-border-radius: inherit;
+content:""; position:absolute; inset:0; border-radius:inherit;
 background: radial-gradient(280px circle at var(--mx) var(--my), rgba(77,184,255,0.18), transparent 70%);
-opacity:0;
-transition: opacity .3s ease;
-pointer-events:none;
+opacity:0; transition:opacity .3s ease; pointer-events:none;
+}
+.tilt-card:hover::before{ opacity:1; }
+
+/* card de parceiro com borda dourada */
+.partner-card:hover{
+box-shadow: 0 0 30px rgba(250,204,21,0.22);
+border-color: rgba(250,204,21,0.6);
+}
+.partner-card::before{
+background: radial-gradient(280px circle at var(--mx) var(--my), rgba(250,204,21,0.14), transparent 70%);
 }
 
-.tilt-card:hover::before{
-opacity:1;
-}
+.browser-bar{ background:#08152E; }
+.browser-dot{ width:9px; height:9px; border-radius:9999px; }
 
-/* mockup de navegador */
-.browser-bar{
-background:#08152E;
-}
-
-.browser-dot{
-width:9px;
-height:9px;
-border-radius:9999px;
-}
-
-/* status online piscando */
 @keyframes pulseDot{
 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.6);}
 50%{box-shadow:0 0 0 6px rgba(34,197,94,0);}
 }
+.status-dot{ animation: pulseDot 1.8s ease-in-out infinite; }
 
-.status-dot{
-animation: pulseDot 1.8s ease-in-out infinite;
+/* cursor piscando da URL */
+@keyframes blink{ 50%{opacity:0;} }
+.caret{ display:inline-block; width:1px; height:11px; background:#4DB8FF; margin-left:2px; vertical-align:middle; animation:blink 1s step-end infinite; }
+
+/* filtros */
+.filter-btn{ transition: all .25s ease; }
+.filter-btn.active{
+background:#4DB8FF; color:#061224; border-color:#4DB8FF;
+box-shadow:0 0 20px rgba(77,184,255,.35);
+}
+
+/* esconder cards filtrados */
+.project-item.is-hidden{ display:none; }
+.project-item.fade-in{ animation: fadeIn .45s ease both; }
+@keyframes fadeIn{ from{opacity:0; transform:translateY(16px) scale(.98);} to{opacity:1; transform:none;} }
+
+/* modal */
+#modal{ transition: opacity .25s ease; }
+#modal.open{ opacity:1; pointer-events:auto; }
+#modal .modal-box{ transition: transform .3s ease; transform: translateY(20px) scale(.97); }
+#modal.open .modal-box{ transform:none; }
+
+/* marquee de tecnologias */
+@keyframes marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.marquee-track{ animation: marquee 28s linear infinite; }
+.marquee:hover .marquee-track{ animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce){
+.marquee-track, .status-dot, .caret{ animation:none; }
 }
 </style>
 
@@ -97,19 +121,18 @@ animation: pulseDot 1.8s ease-in-out infinite;
 
 <body class="bg-[#061C3F] text-white">
 
+<div id="scrollProgress"></div>
+
 <!-- NAVBAR -->
 <header class="bg-[#061224]/90 backdrop-blur-md fixed w-full z-50">
 
 <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
 
 <div class="flex items-center space-x-3">
-<img src="./img/logo.svg" class="h-8 md:h-10">
-<span class="font-bold text-lg md:text-xl text-[#4DB8FF]"></span>
+<img src="./img/logo.svg" class="h-8 md:h-10" alt="Fluxxo Soluções">
 </div>
 
-<button id="menuBtn" class="md:hidden text-2xl">
-☰
-</button>
+<button id="menuBtn" class="md:hidden text-2xl" aria-label="Abrir menu">☰</button>
 
 <nav class="hidden md:flex space-x-8 text-sm md:text-base">
 <a href="index.html" class="hover:text-[#4DB8FF]">Home</a>
@@ -130,10 +153,11 @@ animation: pulseDot 1.8s ease-in-out infinite;
 
 </header>
 
-<!-- SEÇÃO PRINCIPAL -->
-<section class="relative pt-32 md:pt-40 pb-20 md:pb-24 px-4 md:px-6 overflow-hidden">
+<!-- HERO -->
+<section id="hero" class="relative pt-32 md:pt-40 pb-12 px-4 md:px-6 overflow-hidden">
 
 <div class="tech-grid absolute inset-0 pointer-events-none"></div>
+<div class="hero-spot absolute inset-0 pointer-events-none"></div>
 
 <div class="relative max-w-6xl mx-auto">
 
@@ -147,175 +171,131 @@ animation: pulseDot 1.8s ease-in-out infinite;
 Nossos <span class="gradient-text">Projetos</span>
 </h1>
 
-<p class="text-center text-gray-400 max-w-2xl mx-auto mb-12 md:mb-16" data-aos="fade-up">
-Sistemas desenvolvidos pela Fluxxo Soluções, em produção e uso real por empresas que confiaram na nossa tecnologia.
+<p class="text-center text-gray-400 max-w-2xl mx-auto mb-10" data-aos="fade-up">
+<span id="typed" class="text-white font-semibold"></span><span class="caret"></span><br>
+desenvolvidos pela Fluxxo Soluções e em uso real por empresas que confiam na nossa tecnologia.
 </p>
+
+<!-- CONTADORES -->
+<div class="grid grid-cols-3 gap-3 md:gap-6 max-w-3xl mx-auto" data-aos="fade-up">
+<div class="bg-[#0A2A66]/60 border border-[#4DB8FF]/20 rounded-2xl py-5 text-center">
+<div class="text-3xl md:text-4xl font-black text-[#4DB8FF]"><span class="counter" data-target="3">0</span></div>
+<div class="text-xs md:text-sm text-gray-400 mt-1">Sistemas web</div>
+</div>
+<div class="bg-[#0A2A66]/60 border border-[#4DB8FF]/20 rounded-2xl py-5 text-center">
+<div class="text-3xl md:text-4xl font-black text-[#4DB8FF]"><span class="counter" data-target="2">0</span>+</div>
+<div class="text-xs md:text-sm text-gray-400 mt-1">Sites</div>
+</div>
+<div class="bg-[#0A2A66]/60 border border-yellow-400/20 rounded-2xl py-5 text-center">
+<div class="text-3xl md:text-4xl font-black text-yellow-400"><span class="counter" data-target="1">0</span></div>
+<div class="text-xs md:text-sm text-gray-400 mt-1">Parceiros</div>
+</div>
+</div>
+
+</div>
+</section>
 
 
 <!-- PROJETOS -->
-<div class="grid gap-8 md:grid-cols-3">
+<section class="px-4 md:px-6 pb-20">
+<div class="max-w-6xl mx-auto">
 
-
-<!-- CARD 1 -->
-<div class="tilt-card glow-card group relative bg-[#0A2A66] rounded-2xl flex flex-col h-full border border-[#4DB8FF]/20 overflow-hidden" data-aos="fade-up">
-
-<!-- mockup navegador -->
-<div class="browser-bar px-4 py-3 flex items-center gap-2">
-<span class="browser-dot bg-red-400"></span>
-<span class="browser-dot bg-yellow-400"></span>
-<span class="browser-dot bg-green-400"></span>
-<span class="ml-3 text-[11px] text-gray-400 truncate">controleflexx.fluxxosolucoes.com.br</span>
+<!-- FILTROS -->
+<div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-10" id="filters" data-aos="fade-up">
+<button class="filter-btn active border border-[#4DB8FF]/30 px-5 py-2 rounded-full text-sm font-semibold" data-filter="all">
+<i class="fas fa-layer-group mr-1"></i> Todos <span class="ml-1 opacity-70" data-count="all"></span>
+</button>
+<button class="filter-btn border border-[#4DB8FF]/30 px-5 py-2 rounded-full text-sm font-semibold" data-filter="sistema">
+<i class="fas fa-server mr-1"></i> Sistemas <span class="ml-1 opacity-70" data-count="sistema"></span>
+</button>
+<button class="filter-btn border border-[#4DB8FF]/30 px-5 py-2 rounded-full text-sm font-semibold" data-filter="site">
+<i class="fas fa-globe mr-1"></i> Sites <span class="ml-1 opacity-70" data-count="site"></span>
+</button>
+<button class="filter-btn border border-[#4DB8FF]/30 px-5 py-2 rounded-full text-sm font-semibold" data-filter="parceiro">
+<i class="fas fa-handshake mr-1"></i> Parceiros <span class="ml-1 opacity-70" data-count="parceiro"></span>
+</button>
 </div>
 
-<div class="p-8 flex flex-col flex-1">
+<!-- GRID (preenchido pelo JavaScript a partir da lista PROJETOS) -->
+<div id="grid" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3"></div>
 
-<div class="flex items-center justify-between mb-6">
-<div class="w-16 h-16 rounded-xl bg-[#4DB8FF]/10 border border-[#4DB8FF]/30 flex items-center justify-center transition duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#4DB8FF]/20">
-<i class="fas fa-gauge-high text-3xl text-[#4DB8FF]"></i>
-</div>
 
-<span class="inline-flex items-center gap-2 text-[11px] font-semibold text-green-400 bg-green-400/10 border border-green-400/30 px-3 py-1 rounded-full">
-<span class="w-2 h-2 rounded-full bg-green-400 status-dot"></span> ONLINE
-</span>
-</div>
-
-<h2 class="text-xl md:text-2xl font-bold mb-3">
-ControleFlexx
-</h2>
-
-<p class="text-gray-300 mb-6 text-sm md:text-base">
-Sistema web de controle e gestão, com painéis em tempo real para acompanhar processos e tomar decisões com mais precisão.
-</p>
-
-<ul class="text-gray-400 space-y-2 mb-8 text-sm">
-<li>✔ Dashboard em tempo real</li>
-<li>✔ Gestão centralizada de processos</li>
-<li>✔ Relatórios automáticos</li>
-<li>✔ Acesso seguro por login</li>
-</ul>
-
-<a href="https://controleflexx.fluxxosolucoes.com.br/" target="_blank" rel="noopener"
-class="mt-auto block text-center bg-[#4DB8FF] hover:bg-[#3aa3ec] text-black py-3 rounded-lg font-semibold transition">
-<i class="fas fa-arrow-up-right-from-square mr-2"></i> Acessar Sistema
-</a>
-
+<!-- TECNOLOGIAS -->
+<div class="mt-20" data-aos="fade-up">
+<p class="text-center text-xs tracking-widest text-gray-500 mb-6">TECNOLOGIAS QUE USAMOS</p>
+<div class="marquee overflow-hidden relative [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]">
+<div class="marquee-track flex gap-12 w-max text-gray-400 text-lg">
+<!-- duplicado para o loop infinito -->
+<span><i class="fab fa-html5 mr-2 text-orange-400"></i>HTML5</span>
+<span><i class="fab fa-css3-alt mr-2 text-blue-400"></i>CSS3</span>
+<span><i class="fab fa-js mr-2 text-yellow-300"></i>JavaScript</span>
+<span><i class="fab fa-python mr-2 text-sky-300"></i>Python</span>
+<span><i class="fas fa-database mr-2 text-emerald-300"></i>Banco de Dados</span>
+<span><i class="fas fa-cloud mr-2 text-[#4DB8FF]"></i>Cloud</span>
+<span><i class="fas fa-mobile-screen mr-2 text-pink-300"></i>Responsivo</span>
+<span><i class="fas fa-lock mr-2 text-green-300"></i>Segurança</span>
+<span><i class="fab fa-html5 mr-2 text-orange-400"></i>HTML5</span>
+<span><i class="fab fa-css3-alt mr-2 text-blue-400"></i>CSS3</span>
+<span><i class="fab fa-js mr-2 text-yellow-300"></i>JavaScript</span>
+<span><i class="fab fa-python mr-2 text-sky-300"></i>Python</span>
+<span><i class="fas fa-database mr-2 text-emerald-300"></i>Banco de Dados</span>
+<span><i class="fas fa-cloud mr-2 text-[#4DB8FF]"></i>Cloud</span>
+<span><i class="fas fa-mobile-screen mr-2 text-pink-300"></i>Responsivo</span>
+<span><i class="fas fa-lock mr-2 text-green-300"></i>Segurança</span>
 </div>
 </div>
-
-
-<!-- CARD 2 -->
-<div class="tilt-card glow-card group relative bg-[#0A2A66] rounded-2xl flex flex-col h-full border border-[#4DB8FF]/20 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
-
-<!-- mockup navegador -->
-<div class="browser-bar px-4 py-3 flex items-center gap-2">
-<span class="browser-dot bg-red-400"></span>
-<span class="browser-dot bg-yellow-400"></span>
-<span class="browser-dot bg-green-400"></span>
-<span class="ml-3 text-[11px] text-gray-400 truncate">portariaflexx.fluxxosolucoes.com.br</span>
-</div>
-
-<div class="p-8 flex flex-col flex-1">
-
-<div class="flex items-center justify-between mb-6">
-<div class="w-16 h-16 rounded-xl bg-[#4DB8FF]/10 border border-[#4DB8FF]/30 flex items-center justify-center transition duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#4DB8FF]/20">
-<i class="fas fa-shield-halved text-3xl text-[#4DB8FF]"></i>
-</div>
-
-<span class="inline-flex items-center gap-2 text-[11px] font-semibold text-green-400 bg-green-400/10 border border-green-400/30 px-3 py-1 rounded-full">
-<span class="w-2 h-2 rounded-full bg-green-400 status-dot"></span> ONLINE
-</span>
-</div>
-
-<h2 class="text-xl md:text-2xl font-bold mb-3">
-PortFlexx
-</h2>
-
-<p class="text-gray-300 mb-6 text-sm md:text-base">
-Sistema digital de controle de portaria e acesso, feito para condomínios e empresas que precisam de mais segurança e agilidade.
-</p>
-
-<ul class="text-gray-400 space-y-2 mb-8 text-sm">
-<li>✔ Controle de entrada e saída</li>
-<li>✔ Registro de visitantes</li>
-<li>✔ Histórico completo de acessos</li>
-<li>✔ Interface simples e rápida</li>
-</ul>
-
-<a href="https://portariaflexx.fluxxosolucoes.com.br/" target="_blank" rel="noopener"
-class="mt-auto block text-center bg-[#4DB8FF] hover:bg-[#3aa3ec] text-black py-3 rounded-lg font-semibold transition">
-<i class="fas fa-arrow-up-right-from-square mr-2"></i> Acessar Sistema
-</a>
-
-</div>
-</div>
-
-
-<!-- CARD 3 -->
-<div class="tilt-card glow-card group relative bg-[#0A2A66] rounded-2xl flex flex-col h-full border border-[#4DB8FF]/20 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
-
-<!-- mockup navegador -->
-<div class="browser-bar px-4 py-3 flex items-center gap-2">
-<span class="browser-dot bg-red-400"></span>
-<span class="browser-dot bg-yellow-400"></span>
-<span class="browser-dot bg-green-400"></span>
-<span class="ml-3 text-[11px] text-gray-400 truncate">borderoflexx.com</span>
-</div>
-
-<div class="p-8 flex flex-col flex-1">
-
-<div class="flex items-center justify-between mb-6">
-<div class="w-16 h-16 rounded-xl bg-[#4DB8FF]/10 border border-[#4DB8FF]/30 flex items-center justify-center transition duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#4DB8FF]/20">
-<i class="fas fa-file-invoice-dollar text-3xl text-[#4DB8FF]"></i>
-</div>
-
-<span class="inline-flex items-center gap-2 text-[11px] font-semibold text-green-400 bg-green-400/10 border border-green-400/30 px-3 py-1 rounded-full">
-<span class="w-2 h-2 rounded-full bg-green-400 status-dot"></span> ONLINE
-</span>
-</div>
-
-<h2 class="text-xl md:text-2xl font-bold mb-3">
-BorderoFlexx
-</h2>
-
-<p class="text-gray-300 mb-6 text-sm md:text-base">
-Plataforma para gestão de borderôs e controle financeiro, organizando recebíveis e otimizando a rotina de cobrança.
-</p>
-
-<ul class="text-gray-400 space-y-2 mb-8 text-sm">
-<li>✔ Gestão de borderôs</li>
-<li>✔ Controle de recebíveis</li>
-<li>✔ Relatórios financeiros</li>
-<li>✔ Automação de cobrança</li>
-</ul>
-
-<a href="https://borderoflexx.com/" target="_blank" rel="noopener"
-class="mt-auto block text-center bg-[#4DB8FF] hover:bg-[#3aa3ec] text-black py-3 rounded-lg font-semibold transition">
-<i class="fas fa-arrow-up-right-from-square mr-2"></i> Acessar Sistema
-</a>
-
-</div>
-</div>
-
 </div>
 
 
 <!-- CTA FINAL -->
-<div class="mt-16 md:mt-20 text-center" data-aos="fade-up">
-
-<p class="text-gray-300 mb-6">
-Quer um sistema desenvolvido sob medida para o seu negócio?
+<div class="mt-20 relative overflow-hidden rounded-3xl border border-[#4DB8FF]/20 bg-gradient-to-br from-[#0A2A66] to-[#061224] p-10 md:p-14 text-center" data-aos="zoom-in">
+<div class="tech-grid absolute inset-0 pointer-events-none opacity-60"></div>
+<div class="relative">
+<h2 class="text-2xl md:text-3xl font-bold mb-3">Seu projeto pode ser o <span class="gradient-text">próximo</span></h2>
+<p class="text-gray-300 mb-8 max-w-xl mx-auto">
+Sistema sob medida, site profissional ou parceria: conte pra gente o que você precisa.
 </p>
-
-<a href="https://wa.me/558399921413?text=Ol%C3%A1%20vim%20pelo%20site%20da%20Fluxxo%20Solu%C3%A7%C3%B5es"
-class="inline-block bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold transition">
-<i class="fab fa-whatsapp mr-2"></i> Fale com a Fluxxo
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<a href="https://wa.me/558399921413?text=Ol%C3%A1%2C%20quero%20um%20sistema%20sob%20medida!"
+class="inline-flex items-center justify-center bg-green-500 hover:bg-green-600 text-white px-7 py-4 rounded-lg font-semibold transition hover:-translate-y-0.5">
+<i class="fab fa-whatsapp mr-2"></i> Quero um sistema
 </a>
-
+<a href="https://wa.me/558399921413?text=Ol%C3%A1%2C%20quero%20um%20site%20para%20minha%20empresa!"
+class="inline-flex items-center justify-center border border-[#4DB8FF] text-[#4DB8FF] hover:bg-[#4DB8FF] hover:text-[#061224] px-7 py-4 rounded-lg font-semibold transition hover:-translate-y-0.5">
+<i class="fas fa-globe mr-2"></i> Quero um site
+</a>
+</div>
+</div>
 </div>
 
 </div>
-
 </section>
+
+
+<!-- MODAL DE DETALHES -->
+<div id="modal" class="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none" aria-hidden="true">
+<div class="modal-box bg-[#0A2A66] border border-[#4DB8FF]/30 rounded-2xl max-w-lg w-full overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="browser-bar px-4 py-3 flex items-center gap-2">
+<span class="browser-dot bg-red-400"></span>
+<span class="browser-dot bg-yellow-400"></span>
+<span class="browser-dot bg-green-400"></span>
+<span id="modalUrl" class="ml-3 text-[11px] text-gray-400 truncate"></span>
+<button id="modalClose" class="ml-auto text-gray-400 hover:text-white text-lg" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+</div>
+<div class="p-8">
+<div class="flex items-center gap-4 mb-5">
+<div id="modalIcon" class="w-14 h-14 rounded-xl bg-[#4DB8FF]/10 border border-[#4DB8FF]/30 flex items-center justify-center text-2xl text-[#4DB8FF]"></div>
+<div>
+<p id="modalTag" class="text-xs tracking-widest text-[#4DB8FF] font-semibold"></p>
+<h3 id="modalTitle" class="text-2xl font-bold"></h3>
+</div>
+</div>
+<p id="modalDesc" class="text-gray-300 mb-6"></p>
+<ul id="modalList" class="grid sm:grid-cols-2 gap-2 text-sm text-gray-300 mb-8"></ul>
+<div id="modalActions" class="flex flex-col sm:flex-row gap-3"></div>
+</div>
+</div>
+</div>
 
 
 <footer class="bg-[#0B1320] text-gray-300 py-20 border-t border-[#4DB8FF]/10">
@@ -324,63 +304,32 @@ class="inline-block bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded
 
 <div class="grid md:grid-cols-3 gap-12 text-center md:text-left">
 
-<!-- LOGO -->
 <div class="flex flex-col items-center md:items-start">
-<img src="./img/logo.svg" class="h-20 mb-4">
-
+<img src="./img/logo.svg" class="h-20 mb-4" alt="Fluxxo Soluções">
 <p class="text-gray-400 text-sm max-w-xs">
 Soluções digitais para empresas que querem crescer com organização, tecnologia e presença online.
 </p>
 </div>
 
-<!-- REDES -->
 <div>
-<h3 class="text-lg font-semibold mb-4 text-white">
-Redes Sociais
-</h3>
-
+<h3 class="text-lg font-semibold mb-4 text-white">Redes Sociais</h3>
 <div class="flex justify-center md:justify-start space-x-6 text-2xl">
-
-<a href="https://www.instagram.com/fluxxosolucoes/" class="hover:text-[#4DB8FF] transition">
-<i class="fab fa-instagram"></i>
-</a>
-
-<a href="https://www.linkedin.com/company/fluxxosolucoes/" class="hover:text-[#4DB8FF] transition">
-<i class="fab fa-linkedin"></i>
-</a>
-
-<a href="https://wa.me/558399921413?text=Ol%C3%A1%20vim%20pelo%20site%20da%20Fluxxo%20Solu%C3%A7%C3%B5es" class="hover:text-[#4DB8FF] transition">
-<i class="fab fa-whatsapp"></i>
-</a>
-
+<a href="https://www.instagram.com/fluxxosolucoes/" class="hover:text-[#4DB8FF] transition" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://www.linkedin.com/company/fluxxosolucoes/" class="hover:text-[#4DB8FF] transition" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+<a href="https://wa.me/558399921413?text=Ol%C3%A1%20vim%20pelo%20site%20da%20Fluxxo%20Solu%C3%A7%C3%B5es" class="hover:text-[#4DB8FF] transition" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
 </div>
 </div>
 
-<!-- LOCALIZAÇÃO -->
 <div>
-<h3 class="text-lg font-semibold mb-4 text-white">
-Atendimento
-</h3>
-
-<p class="text-gray-400 text-sm mb-2">
-João Pessoa - PB
-</p>
-
-<p class="text-gray-400 text-sm">
-Atendimento online para todo o Brasil
-</p>
-
+<h3 class="text-lg font-semibold mb-4 text-white">Atendimento</h3>
+<p class="text-gray-400 text-sm mb-2">João Pessoa - PB</p>
+<p class="text-gray-400 text-sm">Atendimento online para todo o Brasil</p>
 </div>
 
 </div>
 
-<!-- DIVISÃO -->
 <div class="border-t border-[#4DB8FF]/10 mt-16 pt-8 text-center">
-
-<p class="text-gray-500 text-sm">
-© 2026 Fluxxo Soluções • Todos os direitos reservados
-</p>
-
+<p class="text-gray-500 text-sm">© 2026 Fluxxo Soluções • Todos os direitos reservados</p>
 </div>
 
 </div>
@@ -389,37 +338,276 @@ Atendimento online para todo o Brasil
 
 
 <script>
+/* =========================================================
+   LISTA DE PROJETOS
+   Para adicionar um novo projeto, basta copiar um bloco { ... }
+   categoria: "sistema" | "site" | "parceiro"
+   ========================================================= */
+var WHATS = "https://wa.me/558399921413?text=";
 
-AOS.init();
+var PROJETOS = [
+{
+  categoria: "sistema",
+  nome: "ControleFlexx",
+  icone: "fa-gauge-high",
+  url: "https://controleflexx.fluxxosolucoes.com.br/",
+  dominio: "controleflexx.fluxxosolucoes.com.br",
+  status: "ONLINE",
+  descricao: "Sistema web de controle e gestão, com painéis em tempo real para acompanhar processos e tomar decisões com mais precisão.",
+  itens: ["Dashboard em tempo real", "Gestão centralizada de processos", "Relatórios automáticos", "Acesso seguro por login"],
+  botao: "Acessar Sistema"
+},
+{
+  categoria: "sistema",
+  nome: "PortFlexx",
+  icone: "fa-shield-halved",
+  url: "https://portariaflexx.fluxxosolucoes.com.br/",
+  dominio: "portariaflexx.fluxxosolucoes.com.br",
+  status: "ONLINE",
+  descricao: "Sistema digital de controle de portaria e acesso, feito para condomínios e empresas que precisam de mais segurança e agilidade.",
+  itens: ["Controle de entrada e saída", "Registro de visitantes", "Histórico completo de acessos", "Interface simples e rápida"],
+  botao: "Acessar Sistema"
+},
+{
+  categoria: "sistema",
+  nome: "BorderoFlexx",
+  icone: "fa-file-invoice-dollar",
+  url: "https://borderoflexx.com/",
+  dominio: "borderoflexx.com",
+  status: "ONLINE",
+  descricao: "Plataforma para gestão de borderôs e controle financeiro, organizando recebíveis e otimizando a rotina de cobrança.",
+  itens: ["Gestão de borderôs", "Controle de recebíveis", "Relatórios financeiros", "Automação de cobrança"],
+  botao: "Acessar Sistema"
+},
+{
+  categoria: "site",
+  nome: "Fluxxo Soluções",
+  icone: "fa-globe",
+  url: "https://www.fluxxosolucoes.com.br/",
+  dominio: "www.fluxxosolucoes.com.br",
+  status: "ONLINE",
+  descricao: "Nosso site institucional: moderno, rápido, responsivo e otimizado para o Google, com animações e integração direta com o WhatsApp.",
+  itens: ["Design moderno e responsivo", "Otimizado para SEO", "Integração com WhatsApp", "Google Analytics"],
+  botao: "Visitar Site"
+},
+{
+  categoria: "site",
+  nome: "Seu site aqui",
+  icone: "fa-laptop-code",
+  url: WHATS + encodeURIComponent("Olá, quero um site para minha empresa!"),
+  dominio: "suaempresa.com.br",
+  status: "SOB MEDIDA",
+  descricao: "Sites institucionais, landing pages e catálogos para colocar sua empresa no mapa digital e transformar visitantes em clientes.",
+  itens: ["Site institucional", "Landing page de vendas", "Domínio e hospedagem", "Botão de WhatsApp e formulários"],
+  botao: "Quero meu site",
+  whatsapp: true
+},
+{
+  categoria: "parceiro",
+  nome: "Fluxxo Contábil",
+  icone: "fa-calculator",
+  /* usando http porque o HTTPS do site ainda não está ativo; trocar para https:// quando estiver */
+  url: "http://fluxxocontabil.com.br/",
+  instagram: "https://www.instagram.com/fluxxocontabil/",
+  dominio: "fluxxocontabil.com.br",
+  status: "PARCEIRO",
+  descricao: "Contabilidade parceira da Fluxxo. Unimos tecnologia e gestão contábil para deixar sua empresa organizada, em dia e pronta para crescer.",
+  itens: ["Abertura de empresas", "Contabilidade e impostos", "Departamento pessoal", "Integração com nossos sistemas"],
+  botao: "Visitar Site"
+}
+];
 
-document.getElementById("menuBtn").addEventListener("click",function(){
-document.getElementById("mobileMenu").classList.toggle("hidden");
+var TAGS = {
+  sistema: { label: "SISTEMA WEB", cor: "text-[#4DB8FF]" },
+  site:    { label: "SITE",        cor: "text-[#A0E9FF]" },
+  parceiro:{ label: "PARCEIRO",    cor: "text-yellow-400" }
+};
+
+function statusBadge(p){
+  if(p.status === "ONLINE"){
+    return '<span class="inline-flex items-center gap-2 text-[11px] font-semibold text-green-400 bg-green-400/10 border border-green-400/30 px-3 py-1 rounded-full">' +
+           '<span class="w-2 h-2 rounded-full bg-green-400 status-dot"></span> ONLINE</span>';
+  }
+  if(p.categoria === "parceiro"){
+    return '<span class="inline-flex items-center gap-2 text-[11px] font-semibold text-yellow-400 bg-yellow-400/10 border border-yellow-400/30 px-3 py-1 rounded-full">' +
+           '<i class="fas fa-star"></i> ' + p.status + '</span>';
+  }
+  return '<span class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#A0E9FF] bg-[#A0E9FF]/10 border border-[#A0E9FF]/30 px-3 py-1 rounded-full">' +
+         '<i class="fas fa-wand-magic-sparkles"></i> ' + p.status + '</span>';
+}
+
+function botaoHTML(p, extra){
+  var cls = p.whatsapp
+    ? "bg-green-500 hover:bg-green-600 text-white"
+    : (p.categoria === "parceiro" ? "bg-yellow-400 hover:bg-yellow-300 text-black" : "bg-[#4DB8FF] hover:bg-[#3aa3ec] text-black");
+  var ic = p.whatsapp ? "fab fa-whatsapp" : "fas fa-arrow-up-right-from-square";
+  var html = '<a href="' + p.url + '" target="_blank" rel="noopener" class="' + (extra||"") + ' block text-center ' + cls +
+         ' py-3 px-4 rounded-lg font-semibold transition"><i class="' + ic + ' mr-2"></i>' + p.botao + '</a>';
+  if(p.instagram){
+    html = '<div class="' + (extra||"") + ' flex gap-3">' +
+      html.replace('class="' + (extra||"") + ' block', 'class="flex-1 block') +
+      '<a href="' + p.instagram + '" target="_blank" rel="noopener" aria-label="Instagram de ' + p.nome + '" class="flex items-center justify-center px-4 rounded-lg text-white bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 hover:opacity-90 transition"><i class="fab fa-instagram text-lg"></i></a>' +
+      '</div>';
+  }
+  return html;
+}
+
+function cardHTML(p, i){
+  var parceiro = p.categoria === "parceiro";
+  var accent = parceiro ? "yellow-400" : "[#4DB8FF]";
+  return '' +
+  '<div class="project-item tilt-card glow-card ' + (parceiro ? 'partner-card ' : '') + 'group relative bg-[#0A2A66] rounded-2xl flex flex-col h-full border border-' + accent + '/20 overflow-hidden" data-cat="' + p.categoria + '" data-aos="fade-up" data-aos-delay="' + (i % 3) * 100 + '">' +
+    '<div class="browser-bar px-4 py-3 flex items-center gap-2">' +
+      '<span class="browser-dot bg-red-400"></span><span class="browser-dot bg-yellow-400"></span><span class="browser-dot bg-green-400"></span>' +
+      '<span class="ml-3 text-[11px] text-gray-400 truncate">' + p.dominio + '</span>' +
+    '</div>' +
+    '<div class="p-8 flex flex-col flex-1">' +
+      '<div class="flex items-center justify-between mb-6">' +
+        '<div class="w-16 h-16 rounded-xl bg-' + accent + '/10 border border-' + accent + '/30 flex items-center justify-center transition duration-300 group-hover:scale-110 group-hover:rotate-6">' +
+          '<i class="fas ' + p.icone + ' text-3xl text-' + accent + '"></i>' +
+        '</div>' + statusBadge(p) +
+      '</div>' +
+      '<p class="text-[11px] tracking-widest font-semibold mb-1 ' + TAGS[p.categoria].cor + '">' + TAGS[p.categoria].label + '</p>' +
+      '<h2 class="text-xl md:text-2xl font-bold mb-3">' + p.nome + '</h2>' +
+      '<p class="text-gray-300 mb-6 text-sm md:text-base">' + p.descricao + '</p>' +
+      '<ul class="text-gray-400 space-y-2 mb-8 text-sm">' +
+        p.itens.map(function(t){ return '<li><i class="fas fa-check text-' + accent + ' mr-2"></i>' + t + '</li>'; }).join("") +
+      '</ul>' +
+      '<div class="mt-auto grid grid-cols-[auto_1fr] gap-3">' +
+        '<button class="details-btn border border-white/15 hover:border-' + accent + ' hover:text-' + accent + ' rounded-lg px-4 transition" data-index="' + i + '" aria-label="Ver detalhes de ' + p.nome + '"><i class="fas fa-eye"></i></button>' +
+        botaoHTML(p) +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+/* render */
+var grid = document.getElementById("grid");
+grid.innerHTML = PROJETOS.map(cardHTML).join("");
+
+/* contagem nos filtros */
+document.querySelectorAll("[data-count]").forEach(function(el){
+  var c = el.getAttribute("data-count");
+  el.textContent = "(" + PROJETOS.filter(function(p){ return c === "all" || p.categoria === c; }).length + ")";
 });
 
-document.querySelectorAll('.tilt-card').forEach(function(card){
-
-card.addEventListener('mousemove', function(e){
-
-var rect = card.getBoundingClientRect();
-var x = e.clientX - rect.left;
-var y = e.clientY - rect.top;
-
-card.style.setProperty('--mx', (x / rect.width * 100) + '%');
-card.style.setProperty('--my', (y / rect.height * 100) + '%');
-
-var rotateX = ((y / rect.height) - 0.5) * -8;
-var rotateY = ((x / rect.width) - 0.5) * 8;
-
-card.style.transform = 'perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) scale(1.02)';
-
+/* filtros */
+document.querySelectorAll(".filter-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    var f = btn.getAttribute("data-filter");
+    document.querySelectorAll(".project-item").forEach(function(card){
+      var show = f === "all" || card.getAttribute("data-cat") === f;
+      card.classList.remove("fade-in");
+      card.classList.toggle("is-hidden", !show);
+      if(show){ void card.offsetWidth; card.classList.add("fade-in"); }
+    });
+  });
 });
 
-card.addEventListener('mouseleave', function(){
-card.style.transform = '';
+/* efeito tilt */
+document.querySelectorAll(".tilt-card").forEach(function(card){
+  card.addEventListener("mousemove", function(e){
+    var r = card.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.setProperty("--mx", (x / r.width * 100) + "%");
+    card.style.setProperty("--my", (y / r.height * 100) + "%");
+    var rx = ((y / r.height) - 0.5) * -8, ry = ((x / r.width) - 0.5) * 8;
+    card.style.transform = "perspective(800px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) scale(1.02)";
+  });
+  card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
 });
 
+/* modal */
+var modal = document.getElementById("modal");
+function openModal(p){
+  var parceiro = p.categoria === "parceiro";
+  document.getElementById("modalUrl").textContent = p.dominio;
+  document.getElementById("modalIcon").innerHTML = '<i class="fas ' + p.icone + '"></i>';
+  document.getElementById("modalIcon").className = "w-14 h-14 rounded-xl flex items-center justify-center text-2xl border " +
+    (parceiro ? "bg-yellow-400/10 border-yellow-400/30 text-yellow-400" : "bg-[#4DB8FF]/10 border-[#4DB8FF]/30 text-[#4DB8FF]");
+  var tag = document.getElementById("modalTag");
+  tag.textContent = TAGS[p.categoria].label;
+  tag.className = "text-xs tracking-widest font-semibold " + TAGS[p.categoria].cor;
+  document.getElementById("modalTitle").textContent = p.nome;
+  document.getElementById("modalDesc").textContent = p.descricao;
+  document.getElementById("modalList").innerHTML = p.itens.map(function(t){
+    return '<li class="bg-white/5 rounded-lg px-3 py-2"><i class="fas fa-check mr-2 ' + (parceiro ? "text-yellow-400" : "text-[#4DB8FF]") + '"></i>' + t + '</li>';
+  }).join("");
+  var falar = p.whatsapp ? "" :
+    '<a href="' + WHATS + encodeURIComponent("Olá, vi o projeto " + p.nome + " no site e quero saber mais!") + '" target="_blank" rel="noopener" class="flex-1 block text-center border border-green-500 text-green-400 hover:bg-green-500 hover:text-white py-3 px-4 rounded-lg font-semibold transition"><i class="fab fa-whatsapp mr-2"></i>Quero algo assim</a>';
+  document.getElementById("modalActions").innerHTML = botaoHTML(p, "flex-1") + falar;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalClose").focus();
+}
+function closeModal(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+grid.addEventListener("click", function(e){
+  var b = e.target.closest(".details-btn");
+  if(b){ openModal(PROJETOS[+b.getAttribute("data-index")]); }
+});
+document.getElementById("modalClose").addEventListener("click", closeModal);
+modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+
+/* contadores animados */
+var counted = false;
+function runCounters(){
+  if(counted) return; counted = true;
+  document.querySelectorAll(".counter").forEach(function(el){
+    var target = +el.getAttribute("data-target"), start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var prog = Math.min((ts - start) / 1200, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - prog, 3)));
+      if(prog < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+new IntersectionObserver(function(entries, obs){
+  if(entries[0].isIntersecting){ runCounters(); obs.disconnect(); }
+}).observe(document.querySelector(".counter"));
+
+/* texto digitando */
+var frases = ["Sistemas web", "Sites profissionais", "Parcerias de confiança"];
+var typed = document.getElementById("typed"), fi = 0, ci = 0, apagando = false;
+function digitar(){
+  var f = frases[fi];
+  typed.textContent = f.slice(0, ci);
+  if(!apagando && ci < f.length){ ci++; setTimeout(digitar, 70); }
+  else if(!apagando){ apagando = true; setTimeout(digitar, 1600); }
+  else if(ci > 0){ ci--; setTimeout(digitar, 35); }
+  else { apagando = false; fi = (fi + 1) % frases.length; setTimeout(digitar, 300); }
+}
+digitar();
+
+/* brilho do hero seguindo o mouse */
+var hero = document.getElementById("hero");
+hero.addEventListener("mousemove", function(e){
+  var r = hero.getBoundingClientRect();
+  hero.style.setProperty("--hx", (e.clientX - r.left) + "px");
+  hero.style.setProperty("--hy", (e.clientY - r.top) + "px");
 });
 
+/* barra de progresso */
+window.addEventListener("scroll", function(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById("scrollProgress").style.width = (h > 0 ? window.scrollY / h * 100 : 0) + "%";
+});
+
+/* menu mobile */
+document.getElementById("menuBtn").addEventListener("click", function(){
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+});
+
+AOS.init({ once: true });
 </script>
 
 </body>
